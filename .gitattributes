@@ -6,3 +6,4 @@
 /VMTests/vmInputLimits2.json filter=lfs diff=lfs merge=lfs -text
 /tests/files/VMTests/vmInputLimits1.json filter=lfs diff=lfs merge=lfs -text
 /tests/files/VMTests/vmInputLimits2.json filter=lfs diff=lfs merge=lfs -text
+/tests/files/VMTests/vmInputLimits.json filter=lfs diff=lfs merge=lfs -text
