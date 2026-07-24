@@ -696,7 +696,7 @@ func (bc *BlockChain) NoTries() bool {
 
 func (bc *BlockChain) cacheReceipts(hash common.Hash, receipts types.Receipts, block *types.Block) {
 	// TODO, This is a hot fix for the block hash of logs is `0x0000000000000000000000000000000000000000000000000000000000000000` for system tx
-	// Please check details in https://github.com/bnb-chain/bsc/issues/443
+	// Please check details in https://github.com/moziOrg/mocius/issues/443
 	// This is a temporary fix, the official fix should be a hard fork.
 	const possibleSystemReceipts = 3 // One slash tx, two reward distribute txs.
 	numOfReceipts := len(receipts)
@@ -898,7 +898,7 @@ func (bc *BlockChain) initializeHistoryPruning(latest uint64) error {
 
 	switch bc.cfg.ChainHistoryMode {
 	case history.KeepAll:
-		// TODO(Nathan): BSC currently supports `history.blocks`, but enabling history pruning
+		// TODO(Nathan): MOCIUS currently supports `history.blocks`, but enabling history pruning
 		// will cause startup failures. Temporarily disable history pruning until fixed.
 		enableHistoryPruning := false
 		if !enableHistoryPruning {
@@ -1697,7 +1697,7 @@ func (bc *BlockChain) InsertReceiptChain(blockChain types.Blocks, receiptChain [
 	}
 	// check DA after cancun
 	lastBlk := blockChain[len(blockChain)-1]
-	if bc.chainConfig.IsInBSC() && bc.chainConfig.IsCancun(lastBlk.Number(), lastBlk.Time()) {
+	if bc.chainConfig.IsInMOCIUS() && bc.chainConfig.IsCancun(lastBlk.Number(), lastBlk.Time()) {
 		if _, err := CheckDataAvailableInBatch(bc, blockChain); err != nil {
 			log.Debug("CheckDataAvailableInBatch", "err", err)
 			return 0, err
@@ -2238,7 +2238,7 @@ func (bc *BlockChain) insertChain(chain types.Blocks, setHead bool, makeWitness 
 	}()
 
 	// check block data available first
-	if bc.chainConfig.IsInBSC() {
+	if bc.chainConfig.IsInMOCIUS() {
 		if index, err := CheckDataAvailableInBatch(bc, chain); err != nil {
 			return nil, index, err
 		}

@@ -69,7 +69,7 @@ type BlobTx struct {
 
 // BlobTxSidecar contains the blobs of a blob transaction.
 type BlobTxSidecar struct {
-	// NOTE(BSC): PeerDAS support (EIP-7594) is disabled.
+	// NOTE(MOCIUS): PeerDAS support (EIP-7594) is disabled.
 	// Only sidecar Version = 0 (EIP-4844 legacy proofs) is supported for now.
 	// See upstream PR: https://github.com/ethereum/go-ethereum/pull/31791
 	Version     byte                 `json:"version" rlp:"-"` // Sidecar version
@@ -218,8 +218,8 @@ func (btx *blobTxWithBlobsV1) tx() *BlobTx {
 }
 
 func (btx *blobTxWithBlobsV1) assign(sc *BlobTxSidecar) error {
-	// NOTE(BSC): Upstream geth supports both Version 0 and 1 sidecars.
-	// BSC only supports Version 0, as EIP-7594 (cell proofs) is not enabled yet.
+	// NOTE(MOCIUS): Upstream geth supports both Version 0 and 1 sidecars.
+	// MOCIUS only supports Version 0, as EIP-7594 (cell proofs) is not enabled yet.
 	if btx.Version != BlobSidecarVersion1 {
 		return fmt.Errorf("unsupported blob tx version %d", btx.Version)
 	}

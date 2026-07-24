@@ -40,7 +40,7 @@ const (
 	// storage.
 	freezerRecheckInterval = time.Minute
 
-	// For BSC, freezing 30,000 blocks at once will seriously affect performance near the chain head.
+	// For MOCIUS, freezing 30,000 blocks at once will seriously affect performance near the chain head.
 	// Set to 200 to keep up with 450ms block interval (~133 blocks/min) while limiting I/O impact.
 	SlowFreezerBatchLimit = 200
 	SlowdownFreezeWindow  = 24 * time.Hour
@@ -206,7 +206,7 @@ func (f *chainFreezer) freeze(db ethdb.KeyValueStore, continueFreeze bool) {
 			}
 		}
 
-		// BSC does not use the finalized block as the freeze indicator, for two reasons:
+		// MOCIUS does not use the finalized block as the freeze indicator, for two reasons:
 		//   1. To retain double-signed blocks in recent days.
 		//   2. In pruneancient mode, frozen blocks are pruned away, which may result in too few
 		//      blocks being retained. If the node is forcefully killed, it may fail to repair
@@ -358,7 +358,7 @@ func (f *chainFreezer) freeze(db ethdb.KeyValueStore, continueFreeze bool) {
 		}
 		f.tryPruneHistoryBlock(number)
 
-		// TODO(galaio): Temporarily comment that the current BSC is suitable for small-volume writes,
+		// TODO(galaio): Temporarily comment that the current MOCIUS is suitable for small-volume writes,
 		// and then the large-volume mode will be enabled after optimizing the freeze performance of ancient.
 		if !continueFreeze {
 			backoff = true

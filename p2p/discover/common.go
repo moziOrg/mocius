@@ -52,7 +52,7 @@ func ParseEthFilter(chain string) (NodeFilterFunc, error) {
 	var filter forkid.Filter
 	switch chain {
 	case "bsc":
-		filter = forkid.NewStaticFilter(params.BSCChainConfig, core.DefaultBSCGenesisBlock().ToBlock())
+		filter = forkid.NewStaticFilter(params.MOCIUSChainConfig, core.DefaultMOCIUSGenesisBlock().ToBlock())
 	case "chapel":
 		filter = forkid.NewStaticFilter(params.ChapelChainConfig, core.DefaultChapelGenesisBlock().ToBlock())
 	default:
@@ -79,7 +79,7 @@ func GetEthEntry(chain string) (enr.Entry, error) {
 	}
 	switch chain {
 	case "bsc":
-		eth.ForkID = forkid.NewID(params.BSCChainConfig, core.DefaultBSCGenesisBlock().ToBlock(), uint64(0), uint64(0))
+		eth.ForkID = forkid.NewID(params.MOCIUSChainConfig, core.DefaultMOCIUSGenesisBlock().ToBlock(), uint64(0), uint64(0))
 	case "chapel":
 		eth.ForkID = forkid.NewID(params.ChapelChainConfig, core.DefaultChapelGenesisBlock().ToBlock(), uint64(0), uint64(0))
 	default:

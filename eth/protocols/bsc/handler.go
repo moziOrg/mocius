@@ -18,7 +18,7 @@ import (
 
 const (
 	// MaxRequestRangeBlocksCount is the maximum number of blocks to serve per
-	// GetBlocksByRange request. Mostly there to bound disk lookups; with BSC's
+	// GetBlocksByRange request. Mostly there to bound disk lookups; with MOCIUS's
 	// typical block size, the practical limit will always be softResponseLimit.
 	MaxRequestRangeBlocksCount = 64
 

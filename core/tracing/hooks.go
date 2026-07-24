@@ -317,14 +317,14 @@ const (
 	// It is only emitted when the tracer has opted in to use the journaling wrapper (WrapWithJournal).
 	BalanceChangeRevert BalanceChangeReason = 15
 
-	// BSC specific balance changes
+	// MOCIUS specific balance changes
 
-	// BalanceDecreaseBSCDistributeReward is a balance change that decreases system address' balance and happens
-	// when BSC is distributing rewards to validator.
-	BalanceDecreaseBSCDistributeReward BalanceChangeReason = 210
-	// BalanceIncreaseBSCDistributeReward is a balance change that increases the block validator's balance and
-	// happens when BSC is distributing rewards to validator.
-	BalanceIncreaseBSCDistributeReward BalanceChangeReason = 211
+	// BalanceDecreaseMOCIUSDistributeReward is a balance change that decreases system address' balance and happens
+	// when MOCIUS is distributing rewards to validator.
+	BalanceDecreaseMOCIUSDistributeReward BalanceChangeReason = 210
+	// BalanceIncreaseMOCIUSDistributeReward is a balance change that increases the block validator's balance and
+	// happens when MOCIUS is distributing rewards to validator.
+	BalanceIncreaseMOCIUSDistributeReward BalanceChangeReason = 211
 )
 
 // GasChangeReason is used to indicate the reason for a gas change, useful

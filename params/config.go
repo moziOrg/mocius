@@ -30,7 +30,7 @@ import (
 var (
 	MainnetGenesisHash = common.HexToHash("0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3")
 
-	BSCGenesisHash    = common.HexToHash("0x0d21840abff46b96c84b2ac9e10e4f5cdaeb5693cb665db62a2f3b02d2d57b5b")
+	MOCIUSGenesisHash = common.HexToHash("0x0d21840abff46b96c84b2ac9e10e4f5cdaeb5693cb665db62a2f3b02d2d57b5b")
 	ChapelGenesisHash = common.HexToHash("0x6d3c66c5357ec91d5c43af47e234a939b22557cbb552dc45bebbceeed90fbe34")
 	RialtoGenesisHash = common.HexToHash("0xee835a629f9cf5510b48b6ba41d69e0ff7d6ef10f977166ef939db41f59f5501")
 )
@@ -211,7 +211,7 @@ var (
 		},
 	}
 
-	BSCChainConfig = &ChainConfig{
+	MOCIUSChainConfig = &ChainConfig{
 		ChainID:             big.NewInt(56),
 		HomesteadBlock:      big.NewInt(0),
 		EIP150Block:         big.NewInt(0),
@@ -253,15 +253,15 @@ var (
 		OsakaTime:           newUint64(1777343400), // 2026-04-28 02:30:00 AM UTC
 		MendelTime:          newUint64(1777343400), // 2026-04-28 02:30:00 AM UTC
 		PasteurTime:         newUint64(1787625000), // 2026-08-25 02:30:00 AM UTC
-		BPO1Time:            nil,                   // will be skipped in BSC
-		BPO2Time:            nil,                   // will be skipped in BSC
+		BPO1Time:            nil,                   // will be skipped in MOCIUS
+		BPO2Time:            nil,                   // will be skipped in MOCIUS
 		AmsterdamTime:       nil,
 
 		Parlia: &ParliaConfig{},
 		BlobScheduleConfig: &BlobScheduleConfig{
 			Cancun: DefaultCancunBlobConfig,
-			Prague: DefaultPragueBlobConfigBSC,
-			Osaka:  DefaultOsakaBlobConfigBSC,
+			Prague: DefaultPragueBlobConfigMOCIUS,
+			Osaka:  DefaultOsakaBlobConfigMOCIUS,
 		},
 	}
 
@@ -307,19 +307,19 @@ var (
 		OsakaTime:           newUint64(1774319400), // 2026-03-24 02:30:00 AM UTC
 		MendelTime:          newUint64(1774319400), // 2026-03-24 02:30:00 AM UTC
 		PasteurTime:         newUint64(1784601000), // 2026-07-21 02:30:00 AM UTC
-		BPO1Time:            nil,                   // will be skipped in BSC
-		BPO2Time:            nil,                   // will be skipped in BSC
+		BPO1Time:            nil,                   // will be skipped in MOCIUS
+		BPO2Time:            nil,                   // will be skipped in MOCIUS
 		AmsterdamTime:       nil,
 
 		Parlia: &ParliaConfig{},
 		BlobScheduleConfig: &BlobScheduleConfig{
 			Cancun: DefaultCancunBlobConfig,
-			Prague: DefaultPragueBlobConfigBSC,
-			Osaka:  DefaultOsakaBlobConfigBSC,
+			Prague: DefaultPragueBlobConfigMOCIUS,
+			Osaka:  DefaultOsakaBlobConfigMOCIUS,
 		},
 	}
 
-	// used to test hard fork upgrade, following https://github.com/bnb-chain/bsc-genesis-contract/blob/master/genesis.json
+	// used to test hard fork upgrade, following https://github.com/moziOrg/mocius-genesis-contract/blob/master/genesis.json
 	RialtoChainConfig = &ChainConfig{
 		ChainID:             big.NewInt(714),
 		HomesteadBlock:      big.NewInt(0),
@@ -363,15 +363,15 @@ var (
 		OsakaTime:     nil,
 		MendelTime:    nil,
 		PasteurTime:   nil,
-		BPO1Time:      nil, // will be skipped in BSC
-		BPO2Time:      nil, // will be skipped in BSC
+		BPO1Time:      nil, // will be skipped in MOCIUS
+		BPO2Time:      nil, // will be skipped in MOCIUS
 		AmsterdamTime: nil,
 
 		Parlia: &ParliaConfig{},
 		BlobScheduleConfig: &BlobScheduleConfig{
 			Cancun: DefaultCancunBlobConfig,
-			Prague: DefaultPragueBlobConfigBSC,
-			Osaka:  DefaultOsakaBlobConfigBSC,
+			Prague: DefaultPragueBlobConfigMOCIUS,
+			Osaka:  DefaultOsakaBlobConfigMOCIUS,
 		},
 	}
 
@@ -601,8 +601,8 @@ func GetBuiltInChainConfig(ghash common.Hash) *ChainConfig {
 	switch ghash {
 	case MainnetGenesisHash:
 		return MainnetChainConfig
-	case BSCGenesisHash:
-		return BSCChainConfig
+	case MOCIUSGenesisHash:
+		return MOCIUSChainConfig
 	case ChapelGenesisHash:
 		return ChapelChainConfig
 	case RialtoGenesisHash:
@@ -662,14 +662,14 @@ var (
 		Osaka:  DefaultOsakaBlobConfig,
 	}
 
-	DefaultPragueBlobConfigBSC = DefaultCancunBlobConfig
-	DefaultOsakaBlobConfigBSC  = DefaultCancunBlobConfig
+	DefaultPragueBlobConfigMOCIUS = DefaultCancunBlobConfig
+	DefaultOsakaBlobConfigMOCIUS  = DefaultCancunBlobConfig
 )
 
 // NetworkNames are user friendly names to use in the chain spec banner.
 var NetworkNames = map[string]string{
 	MainnetChainConfig.ChainID.String(): "mainnet",
-	BSCChainConfig.ChainID.String():     "bsc",
+	MOCIUSChainConfig.ChainID.String():  "bsc",
 	ChapelChainConfig.ChainID.String():  "chapel",
 	RialtoChainConfig.ChainID.String():  "rialto",
 }
@@ -812,7 +812,7 @@ func (c *ChainConfig) Description() string {
 	}
 	banner += fmt.Sprintf("Chain ID:  %v (%s)\n", c.ChainID, network)
 	switch {
-	case c.IsInBSC():
+	case c.IsInMOCIUS():
 		banner += "Consensus: Parlia (proof-of-staked--authority)\n"
 	case c.Ethash != nil:
 		banner += "Consensus: Beacon (proof-of-stake), merged from Ethash (proof-of-work)\n"
@@ -834,7 +834,7 @@ func (c *ChainConfig) String() string {
 		engine = c.Ethash
 	case c.Clique != nil:
 		engine = c.Clique
-	case c.IsInBSC():
+	case c.IsInMOCIUS():
 		engine = c.Parlia
 	default:
 		engine = "unknown"
@@ -1366,11 +1366,11 @@ func (c *ChainConfig) IsOnPrague(currentBlockNumber *big.Int, lastBlockTime uint
 	return !c.IsPrague(lastBlockNumber, lastBlockTime) && c.IsPrague(currentBlockNumber, currentBlockTime)
 }
 
-func (c *ChainConfig) IsInBSC() bool {
+func (c *ChainConfig) IsInMOCIUS() bool {
 	return c.Parlia != nil
 }
 
-func (c *ChainConfig) IsNotInBSC() bool {
+func (c *ChainConfig) IsNotInMOCIUS() bool {
 	return c.Parlia == nil
 }
 
@@ -1541,7 +1541,7 @@ func (c *ChainConfig) CheckCompatible(newcfg *ChainConfig, height uint64, time u
 // to guarantee that forks can be implemented in a different order than on official networks
 func (c *ChainConfig) CheckConfigForkOrder() error {
 	// skip checking for non-Parlia egine
-	if c.IsNotInBSC() {
+	if c.IsNotInMOCIUS() {
 		return nil
 	}
 	type fork struct {
@@ -1915,7 +1915,7 @@ func (c *ChainConfig) ActiveSystemContracts(time uint64) map[string]common.Addre
 	if fork >= forks.Osaka {
 		// no new system contracts
 	}
-	if c.IsInBSC() {
+	if c.IsInMOCIUS() {
 		if fork >= forks.Prague {
 			active["HISTORY_STORAGE_ADDRESS"] = HistoryStorageAddress
 		}
@@ -2133,7 +2133,7 @@ func (c *ChainConfig) Rules(num *big.Int, isMerge bool, timestamp uint64) Rules 
 		chainID = new(big.Int)
 	}
 	// disallow setting Merge out of order
-	isMerge = isMerge && c.IsLondon(num) // always false in BSC
+	isMerge = isMerge && c.IsLondon(num) // always false in MOCIUS
 	isVerkle := isMerge && c.IsVerkle(num, timestamp)
 	return Rules{
 		ChainID:          new(big.Int).Set(chainID),
@@ -2156,21 +2156,21 @@ func (c *ChainConfig) Rules(num *big.Int, isMerge bool, timestamp uint64) Rules 
 		IsPlato:          c.IsPlato(num),
 		IsHertz:          c.IsHertz(num),
 		IsHertzfix:       c.IsHertzfix(num),
-		IsShanghai:       (isMerge || c.IsInBSC()) && c.IsShanghai(num, timestamp),
+		IsShanghai:       (isMerge || c.IsInMOCIUS()) && c.IsShanghai(num, timestamp),
 		IsKepler:         c.IsKepler(num, timestamp),
 		IsFeynman:        c.IsFeynman(num, timestamp),
-		IsCancun:         (isMerge || c.IsInBSC()) && c.IsCancun(num, timestamp),
+		IsCancun:         (isMerge || c.IsInMOCIUS()) && c.IsCancun(num, timestamp),
 		IsHaber:          c.IsHaber(num, timestamp),
 		IsBohr:           c.IsBohr(num, timestamp),
 		IsPascal:         c.IsPascal(num, timestamp),
-		IsPrague:         (isMerge || c.IsInBSC()) && c.IsPrague(num, timestamp),
+		IsPrague:         (isMerge || c.IsInMOCIUS()) && c.IsPrague(num, timestamp),
 		IsLorentz:        c.IsLorentz(num, timestamp),
 		IsMaxwell:        c.IsMaxwell(num, timestamp),
 		IsFermi:          c.IsFermi(num, timestamp),
-		IsOsaka:          (isMerge || c.IsInBSC()) && c.IsOsaka(num, timestamp),
+		IsOsaka:          (isMerge || c.IsInMOCIUS()) && c.IsOsaka(num, timestamp),
 		IsMendel:         c.IsMendel(num, timestamp),
 		IsPasteur:        c.IsPasteur(num, timestamp),
-		IsAmsterdam:      (isMerge || c.IsInBSC()) && c.IsAmsterdam(num, timestamp),
+		IsAmsterdam:      (isMerge || c.IsInMOCIUS()) && c.IsAmsterdam(num, timestamp),
 		IsVerkle:         c.IsVerkle(num, timestamp),
 		IsEIP4762:        isVerkle,
 	}

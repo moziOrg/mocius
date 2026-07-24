@@ -31,7 +31,7 @@ import (
 // - gas limit check
 // - basefee check
 func VerifyEIP1559Header(config *params.ChainConfig, parent, header *types.Header) error {
-	if config.IsNotInBSC() {
+	if config.IsNotInMOCIUS() {
 		// Verify that the gas limit remains within allowed bounds
 		parentGasLimit := parent.GasLimit
 		if !config.IsLondon(parent.Number) {
@@ -57,8 +57,8 @@ func VerifyEIP1559Header(config *params.ChainConfig, parent, header *types.Heade
 
 // CalcBaseFee calculates the basefee of the header.
 func CalcBaseFee(config *params.ChainConfig, parent *types.Header) *big.Int {
-	if config.IsInBSC() {
-		return new(big.Int).SetUint64(params.InitialBaseFeeForBSC)
+	if config.IsInMOCIUS() {
+		return new(big.Int).SetUint64(params.InitialBaseFeeForMOCIUS)
 	}
 
 	// If the current block is the first EIP-1559 block, return the InitialBaseFee.

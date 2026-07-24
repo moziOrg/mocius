@@ -26,7 +26,7 @@ validator_addr2monikey = {
     "0x58567F7A51a58708C8B40ec592A38bA64C0697De": "Legend",
     "0x460A252B4fEEFA821d3351731220627D7B7d1F3d": "Defibit",
     "0x8A239732871AdC8829EA2f47e94087C5FBad47b6": "The48Club",
-    "0xD3b0d838cCCEAe7ebF1781D11D1bB741DB7Fe1A7": "BNBEve",
+    "0xD3b0d838cCCEAe7ebF1781D11D1bB741DB7Fe1A7": "HUGEEve",
     "0xF8B99643fAfC79d9404DE68E48C4D49a3936f787": "Avengers",
     "0x4e5acf9684652BEa56F2f01b7101a225Ee33d23f": "HashKey",
     "0x9bb56C2B4DBE5a06d79911C9899B6f817696ACFc": "Feynman",
@@ -175,7 +175,7 @@ def get_log_files(paths):
     return log_files
 
 def main():
-    parser = argparse.ArgumentParser(description='Analyze BSC node logs for reorgs.')
+    parser = argparse.ArgumentParser(description='Analyze MOCIUS node logs for reorgs.')
     parser.add_argument('paths', nargs='+', help='Path(s) to log files, directories, or patterns.')
     args = parser.parse_args()
 

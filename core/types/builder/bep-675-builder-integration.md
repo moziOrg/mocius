@@ -1,6 +1,6 @@
 This document describes the concrete builder-side integration details for the BidBlock path: API call chain, payload assembly, signature, permission lifecycle, error handling, and timing.
 
-For the protocol design and high-level workflow, see [BEP-675: Builder-Proposed Block with Validator Blind Signing](https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP-675.md). This document does not restate the rationale covered there.
+For the protocol design and high-level workflow, see [BEP-675: Builder-Proposed Block with Validator Blind Signing](https://github.com/moziOrg/BEPs/blob/master/BEPs/BEP-675.md). This document does not restate the rationale covered there.
 
 ## Workflow
 

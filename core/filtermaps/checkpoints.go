@@ -50,10 +50,10 @@ var checkpointsHoleskyJSON []byte
 var checkpointsHoodiJSON []byte
 
 //go:embed checkpoints_bsc_chapel.json
-var checkpointsBSCChapelJSON []byte
+var checkpointsMOCIUSChapelJSON []byte
 
 //go:embed checkpoints_bsc_mainnet.json
-var checkpointsBSCMainnetJSON []byte
+var checkpointsMOCIUSMainnetJSON []byte
 
 // checkpoints lists sets of checkpoints for multiple chains. The matching
 // checkpoint set is autodetected by the indexer once the canonical chain is
@@ -63,8 +63,8 @@ var checkpoints = []checkpointList{
 	decodeCheckpoints(checkpointsSepoliaJSON),
 	decodeCheckpoints(checkpointsHoleskyJSON),
 	decodeCheckpoints(checkpointsHoodiJSON),
-	decodeCheckpoints(checkpointsBSCChapelJSON),
-	decodeCheckpoints(checkpointsBSCMainnetJSON),
+	decodeCheckpoints(checkpointsMOCIUSChapelJSON),
+	decodeCheckpoints(checkpointsMOCIUSMainnetJSON),
 }
 
 func decodeCheckpoints(encoded []byte) (result checkpointList) {

@@ -195,6 +195,6 @@ func NewAPI(s *Syncer) *API {
 // Sync initiates a full sync to the target block hash.
 func (api *API) Sync(target common.Hash) error {
 	// TODO(Nathan): Re-enable this functionality once supported.
-	return errors.New("syncing to a specific target is currently not supported by BSC")
+	return errors.New("syncing to a specific target is currently not supported by MOCIUS")
 	// return api.s.Sync(target)
 }

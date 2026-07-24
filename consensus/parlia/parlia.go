@@ -237,7 +237,7 @@ func ParliaRLP(header *types.Header, chainId *big.Int) []byte {
 	return b.Bytes()
 }
 
-// Parlia is the consensus engine of BSC
+// Parlia is the consensus engine of MOCIUS
 type Parlia struct {
 	chainConfig *params.ChainConfig  // Chain config
 	config      *params.ParliaConfig // Consensus engine configuration parameters for parlia consensus
@@ -322,7 +322,7 @@ func (p *Parlia) IsSystemTransaction(tx *types.Transaction, header *types.Header
 	if tx.To() == nil || !isToSystemContract(*tx.To()) {
 		return false, nil
 	}
-	if tx.EffectiveGasPriceForBSC().Sign() != 0 {
+	if tx.EffectiveGasPriceForMOCIUS().Sign() != 0 {
 		return false, nil
 	}
 	sender, err := types.Sender(p.signer, tx)
@@ -2004,8 +2004,8 @@ func (p *Parlia) distributeIncoming(val common.Address, state vm.StateDB, header
 		return nil
 	}
 
-	state.SetBalance(consensus.SystemAddress, common.U2560, tracing.BalanceDecreaseBSCDistributeReward)
-	state.AddBalance(coinbase, balance, tracing.BalanceIncreaseBSCDistributeReward)
+	state.SetBalance(consensus.SystemAddress, common.U2560, tracing.BalanceDecreaseMOCIUSDistributeReward)
+	state.AddBalance(coinbase, balance, tracing.BalanceIncreaseMOCIUSDistributeReward)
 	log.Trace("distribute to validator contract", "block hash", header.Hash(), "amount", balance)
 	return p.distributeToValidator(balance.ToBig(), val, state, header, chain, txs, receipts, receivedTxs, usedGas, mode, tracer)
 }

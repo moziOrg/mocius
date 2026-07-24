@@ -38,7 +38,7 @@ func TestTransactionRollbackBehavior(t *testing.T) {
 			testAddr2: {Balance: big.NewInt(10000000000000000)},
 		},
 		// Disable Osaka to prevent blob v0→v1 conversion in blobpool.
-		// BSC does not support blob sidecar v1.
+		// MOCIUS does not support blob sidecar v1.
 		func(nodeConf *node.Config, ethConf *ethconfig.Config) {
 			ethConf.Genesis.Config.OsakaTime = nil
 		},

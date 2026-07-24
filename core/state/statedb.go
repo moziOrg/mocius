@@ -89,7 +89,7 @@ type StateDB struct {
 	originalRoot common.Hash
 	expectedRoot common.Hash // The state root in the block header
 
-	// if needBadSharedStorage = true, try read from sharedPool firstly, compatible with old erroneous data(https://forum.bnbchain.org/t/about-the-hertzfix/2400).
+	// if needBadSharedStorage = true, try read from sharedPool firstly, compatible with old erroneous data(https://forum.mociuschain.org/t/about-the-hertzfix/2400).
 	// else read from sharedPool which is not in stateObjectsDestruct.
 	needBadSharedStorage bool
 
@@ -1209,7 +1209,7 @@ func (s *StateDB) handleDestruction(noStorageWiping bool) (map[common.Hash]*acco
 		//
 		// 1. Standard Trie: Reliable check via EmptyRootHash.
 		// 2. NoTries: Since `prev.Root` is always EmptyRootHash (refer to updateRoot()):
-		//    a. EIP-158 is active from BSC genesis, ensuring that "empty accounts" are
+		//    a. EIP-158 is active from MOCIUS genesis, ensuring that "empty accounts" are
 		//       cleared upon finalization; thus, `prevObj.origin` is guaranteed to be nil.
 		//    b. Post-Cancun (EIP-6780): If an EOA with balance is converted to a contract
 		//       via CREATE/CREATE2 and then calls SELFDESTRUCT within the same transaction,

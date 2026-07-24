@@ -1,5 +1,5 @@
-// Copyright 2023 The bsc Authors
-// This file is part of bsc.
+// Copyright 2026 The mocius Authors
+// This file is part of mocius.
 package main
 
 import (

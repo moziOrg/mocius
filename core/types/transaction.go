@@ -369,9 +369,9 @@ func (tx *Transaction) EffectiveGasTipValue(baseFee *big.Int) *big.Int {
 	return effectiveTip
 }
 
-// EffectiveGasPriceForBSC returns the effective gas price of the transaction on BSC.
-// BSC does not enforce a base fee, so baseFee is always zero.
-func (tx *Transaction) EffectiveGasPriceForBSC() *big.Int {
+// EffectiveGasPriceForMOCIUS returns the effective gas price of the transaction on MOCIUS.
+// MOCIUS does not enforce a base fee, so baseFee is always zero.
+func (tx *Transaction) EffectiveGasPriceForMOCIUS() *big.Int {
 	dst := new(big.Int)
 	return tx.inner.effectiveGasPrice(dst, new(big.Int))
 }

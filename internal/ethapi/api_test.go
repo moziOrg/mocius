@@ -4282,7 +4282,7 @@ func TestEIP7910Config(t *testing.T) {
 			},
 		}
 	)
-	gspec := core.DefaultBSCGenesisBlock()
+	gspec := core.DefaultMOCIUSGenesisBlock()
 	gspec.Config = config
 
 	var testSuite = []struct {

@@ -1,15 +1,15 @@
 #!/bin/bash
 set -e
 
-BSC_CONFIG=${BSC_HOME}/config/config.toml
-BSC_GENESIS=${BSC_HOME}/config/genesis.json
+MOCIUS_CONFIG=${MOCIUS_HOME}/config/config.toml
+MOCIUS_GENESIS=${MOCIUS_HOME}/config/genesis.json
 
 # Init genesis state if geth not exist
-DATA_DIR=$(cat ${BSC_CONFIG} | grep -A1 '\[Node\]' | grep -oP '\"\K.*?(?=\")')
+DATA_DIR=$(cat ${MOCIUS_CONFIG} | grep -A1 '\[Node\]' | grep -oP '\"\K.*?(?=\")')
 
 GETH_DIR=${DATA_DIR}/geth
 if [ ! -d "$GETH_DIR" ]; then
-  geth --datadir ${DATA_DIR} init ${BSC_GENESIS}
+  geth --datadir ${DATA_DIR} init ${MOCIUS_GENESIS}
 fi
 
-exec "geth" "--config" ${BSC_CONFIG} "$@"
+exec "geth" "--config" ${MOCIUS_CONFIG} "$@"
